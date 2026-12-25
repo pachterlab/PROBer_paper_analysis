@@ -2,7 +2,9 @@
 # PROBer paper analysis workflow
 [![Snakemake](https://img.shields.io/badge/snakemake-≥3.7.1-brightgreen.svg?style=flat-square)](http://snakemake.bitbucket.org)
 
-Reproduce PROBer paper analysis.
+This repository contains the analysis code for [PROBer Provides a General Toolkit for Analyzing Sequencing-Based Toeprinting Assays](https://doi.org/10.1016/j.cels.2017.04.007) by Bo Li, Akshay Tambe, Sharon Aviran, and Lior Pachter, *Cell Systems* **4**, 568–574.e7 (2017).
+
+Corrections to the results in the publication are [here](correction/README.md).
 
 ## Table of contents
 

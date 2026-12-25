@@ -1,0 +1,39 @@
+--- old/bowtie-1.1.2/ebwt.h
++++ new/bowtie-1.1.2/ebwt.h
+@@ -3958,3 +3958,3 @@
+ 		assert_eq(this->_nFrag, copy.nFrag());
+-		for(TIndexOffU i = 0; i < this->nFrag*3; i++) {
++		for(TIndexOffU i = 0; i < this->nFrag()*3; i++) {
+ 			assert_eq(this->_rstarts[i], copy.rstarts()[i]);
+--- old/bowtie-1.1.2/hit.h
++++ new/bowtie-1.1.2/hit.h
+@@ -431,3 +431,2 @@
+ 			ostringstream ss(ssmode_);
+-			ss.rdbuf()->pubsetbuf(buf, 4096);
+ 			append(ss, h);
+@@ -436,3 +435,3 @@
+ 			}
+-			out(h.h.first).writeChars(buf, ss.tellp());
++			out(h.h.first).writeChars(ss.str().c_str(), ss.tellp());
+ 		}
+--- old/bowtie-1.1.2/sam.cpp
++++ new/bowtie-1.1.2/sam.cpp
+@@ -247,5 +247,4 @@
+ 		ostringstream ss(ssmode_);
+-		ss.rdbuf()->pubsetbuf(buf, 4096);
+ 		append(ss, hs[i], mapq, xms);
+-		out(0).writeChars(buf, ss.tellp());
++		out(0).writeChars(ss.str().c_str(), ss.tellp());
+ 	}
+--- old/cutadapt-1.10/cutadapt/scripts/cutadapt.py
++++ new/cutadapt-1.10/cutadapt/scripts/cutadapt.py
+@@ -690,3 +690,3 @@
+ 
+-	start_time = time.clock()
++	start_time = time.process_time()
+ 	try:
+@@ -714,3 +714,3 @@
+ 
+-	elapsed_time = time.clock() - start_time
++	elapsed_time = time.process_time() - start_time
+ 	if not options.quiet:

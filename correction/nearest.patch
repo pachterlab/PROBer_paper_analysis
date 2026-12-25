@@ -1,0 +1,21 @@
+--- a/scripts/detectMotif.cpp
++++ b/scripts/detectMotif.cpp
+@@ -68,7 +68,17 @@
+ 			else context[end - i] = complement(c);
+ 		}
+ 		
+-		return (regex_search(context, m, motif) ? int(m.position() - w) : w + w);
++		int nearest = w + w;
++		// For the fixed, unanchored motifs in the benchmark. Advance by
++		// one from the start so overlapping matches are considered too.
++		auto begin = context.cbegin();
++		while (begin != context.cend() && regex_search(begin, context.cend(), m, motif)) {
++		    int offset = int(m[0].first - context.cbegin()) - w;
++		    if (abs(offset) < abs(nearest)) nearest = offset;
++		    if (offset >= 0) break;  // Later starts cannot be closer.
++		    begin = m[0].first + 1;
++		}
++		return nearest;
+ 	}
+ 
+ private:
